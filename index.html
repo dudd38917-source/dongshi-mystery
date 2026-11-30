@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>東勢謎軌：尋木之旅｜東勢客家文化園區實境解謎</title>
+
+  <!-- Google Fonts：思源宋體（復古日誌與劇情）＋ 思源黑體（清晰按鈕與介面） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brick: '#8B3A2B',
+            brickDark: '#69281C',
+            wood: '#2C1A12',
+            woodDark: '#1A0F0A',
+            kraft: '#F5ECD7',
+            kraftDark: '#E6D6B8',
+            lantern: '#F59E0B',
+            lanternSoft: '#FCD34D',
+            ink: '#3A261B',
+            moss: '#3F5A45'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       全域視覺氛圍、煤油燈光暈與陽光結局轉場特效
+       ============================================================ */
+    :root {
+      --bg-evening: #1E120C;
+      --bg-daylight-top: #FFF8EB;
+      --bg-daylight-mid: #F7E5C8;
+      --bg-daylight-bot: #E7C3A1;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Noto Sans TC", sans-serif;
+      background-color: var(--bg-evening);
+      color: #F5ECD7;
+      transition: background 1.8s ease, color 1.2s ease;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 桌面瀏覽時的深木質背景襯底 */
+    body.evening-mode {
+      background: radial-gradient(circle at 50% 18%, #3A2014 0%, #1F120C 58%, #120906 100%);
+    }
+
+    /* 結局畫面：煤油燈熄滅，轉為紅磚館外溫暖陽光色調 */
+    body.daylight-mode {
+      background: linear-gradient(165deg, var(--bg-daylight-top) 0%, var(--bg-daylight-mid) 52%, var(--bg-daylight-bot) 100%);
+      color: #2C1A12;
+    }
+
+    /* 煤油燈柔和閃爍光暈層（固定於背景） */
+    .kerosene-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.08) 38%, rgba(0, 0, 0, 0) 70%),
+        radial-gradient(circle at 80% 80%, rgba(139, 58, 43, 0.16) 0%, rgba(0, 0, 0, 0) 55%);
+      animation: lanternFlicker 4.6s ease-in-out infinite;
+      transition: opacity 2s ease;
+    }
+
+    body.daylight-mode .kerosene-aura {
+      opacity: 0;
+    }
+
+    /* 結局溫暖陽光灑落光束層 */
+    .sunlight-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(255, 245, 214, 0.95) 0%, rgba(253, 214, 138, 0.45) 34%, rgba(255, 255, 255, 0) 68%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%);
+      transition: opacity 2.2s ease;
+    }
+
+    body.daylight-mode .sunlight-aura {
+      opacity: 1;
+    }
+
+    @keyframes lanternFlicker {
+      0%, 100% { opacity: 0.82; transform: scale(1); }
+      25% { opacity: 1; transform: scale(1.03); }
+      48% { opacity: 0.76; transform: scale(0.985); }
+      72% { opacity: 0.96; transform: scale(1.02); }
+    }
+
+    /* 泛黃牛皮紙卡片質感 */
+    .paper-card {
+      background-color: #F5ECD7;
+      background-image:
+        radial-gradient(rgba(139, 58, 43, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 252, 244, 0.7) 0%, rgba(235, 219, 189, 0.45) 100%);
+      background-size: 18px 18px, 100% 100%;
+      color: #2C1A12;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(139, 58, 43, 0.2);
+    }
+
+    body.daylight-mode .paper-card {
+      box-shadow: 0 10px 28px rgba(139, 58, 43, 0.14), inset 0 0 0 1px rgba(139, 58, 43, 0.22);
+    }
+
+    /* 宣紙祈福歌與古信質感 */
+    .xuan-paper {
+      background: linear-gradient(135deg, #FAF4E6 0%, #EFE2C6 100%);
+      border: 1.5px solid #B68D5C;
+      box-shadow: inset 0 0 18px rgba(139, 58, 43, 0.09);
+    }
+
+    /* 紅磚裝飾細邊 */
+    .brick-stripe {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #8B3A2B 0px,
+        #8B3A2B 22px,
+        #D7C2A3 22px,
+        #D7C2A3 25px
+      );
+      height: 5px;
+    }
+
+    /* 復古名片式車票左右剪票圓缺口 */
+    .vintage-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #F8EFD8 0%, #EAD9B7 100%);
+      border: 2px solid #8B3A2B;
+      color: #2C1A12;
+    }
+    .vintage-ticket::before,
+    .vintage-ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #F5ECD7;
+      border: 2px solid #8B3A2B;
+      transform: translateY(-50%);
+    }
+    .vintage-ticket::before { left: -12px; }
+    .vintage-ticket::after { right: -12px; }
+
+    /* 聲波跳動動畫（第三關大埔腔語音播放用） */
+    .wave-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background-color: #8B3A2B;
+      height: 8px;
+      transition: height 0.2s ease;
+    }
+    .playing .wave-bar {
+      animation: waveBounce 0.75s ease-in-out infinite;
+    }
+    .playing .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .playing .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .playing .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+    .playing .wave-bar:nth-child(5) { animation-delay: 0.18s; }
+
+    @keyframes waveBounce {
+      0%, 100% { height: 7px; }
+      50% { height: 24px; }
+    }
+
+    /* 畫面淡入轉場 */
+    .fade-in-up {
+      animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 錯誤搖晃提示 */
+    .shake-x {
+      animation: shakeX 0.38s ease-in-out;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* 隱藏捲軸但可滑動 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="evening-mode antialiased selection:bg-amber-200 selection:text-wood">
+
+  <!-- 背景動態光暈層 -->
+  <div class="kerosene-aura" aria-hidden="true"></div>
+  <div class="sunlight-aura" aria-hidden="true"></div>
+
+  <!-- 手機優先主容器（桌面居中最大寬度 480px） -->
+  <div id="app-shell" class="relative z-10 mx-auto min-h-screen w-full max-w-[480px] flex flex-col shadow-2xl">
+
+    <!-- ============================================================
+         頂部固定導覽列（封面頁時隱藏，進入旅程後顯示）
+         ============================================================ -->
+    <header id="top-nav" class="hidden sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-700 bg-woodDark/90 border-amber-500/25 text-kraft">
+      <div class="px-3.5 pt-2.5 pb-2 flex items-center justify-between gap-2">
+        <!-- 左側：關卡進度標籤 -->
+        <div class="min-w-0">
+          <div class="text-[11px] tracking-widest opacity-75 font-medium">東勢謎軌・尋木之旅</div>
+          <div id="nav-stage-label" class="font-serif font-bold text-sm truncate text-lanternSoft">序章・站長日誌</div>
+        </div>
+
+        <!-- 右側：快捷工具按鈕 -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openDiaryModal()" class="relative px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brick text-kraft hover:bg-brickDark active:scale-95 transition flex items-center gap-1 shadow">
+            <span>📖</span><span>日誌</span>
+            <span id="diary-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-lantern text-woodDark text-[10px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <button type="button" onclick="openRainModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-wood/80 border border-amber-400/30 text-kraft hover:bg-wood active:scale-95 transition flex items-center gap-1">
+            <span>☔</span><span>雨備</span>
+          </button>
+
+          <button type="button" id="sound-toggle-btn" onclick="toggleSound()" aria-label="切換音效" class="w-8 h-8 rounded-lg text-sm bg-wood/80 border border-amber-400/30 text-kraft hover:bg-wood active:scale-95 transition flex items-center justify-center">
+            🔊
+          </button>
+
+          <button type="button" onclick="openResetModal()" aria-label="重設進度" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-transparent border border-current/25 opacity-80 hover:opacity-100 active:scale-95 transition">
+            重設
+          </button>
+        </div>
+      </div>
+
+      <!-- 進度條 -->
+      <div class="w-full h-1 bg-black/25 overflow-hidden">
+        <div id="nav-progress-bar" class="h-full bg-gradient-to-r from-brick via-lantern to-amber-300 transition-all duration-500" style="width: 10%;"></div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         主要畫面渲染容器
+         ============================================================ -->
+    <main id="main-content" class="flex-1 flex flex-col px-4 py-5 pb-12"></main>
+
+    <!-- 頁尾版權與組別資訊 -->
+    <footer id="app-footer" class="px-4 pb-6 pt-2 text-center text-[11px] opacity-60">
+      <p>1151 探索地方：解密土地與人類的共生關係｜A07 組</p>
+      <p class="mt-0.5">臺中市東勢客家文化園區實境解謎體驗</p>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       彈窗 1：站長日誌（隨時查閱已解鎖殘頁與座標線索）
+       ============================================================ -->
+  <div id="diary-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="paper-card w-full max-w-[460px] max-h-[86vh] rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col fade-in-up">
+      <div class="brick-stripe"></div>
+      <div class="px-5 py-3.5 bg-wood text-kraft flex items-center justify-between">
+        <div>
+          <h2 class="font-serif font-bold text-lg tracking-wide">📖 東勢站長日誌</h2>
+          <p class="text-[11px] text-amber-200/80">已找回的記憶殘頁與時光膠囊座標</p>
+        </div>
+        <button type="button" onclick="closeModal('diary-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">✕</button>
+      </div>
+      <div id="diary-modal-body" class="p-4 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       彈窗 2：雨天備案（第一關東勢線歷史解說牌資訊卡）
+       ============================================================ -->
+  <div id="rain-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="paper-card w-full max-w-[460px] max-h-[86vh] rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col fade-in-up">
+      <div class="brick-stripe"></div>
+      <div class="px-5 py-3.5 bg-moss text-kraft flex items-center justify-between">
+        <div>
+          <h2 class="font-serif font-bold text-lg tracking-wide">☔ 第一關・雨天備案解說牌</h2>
+          <p class="text-[11px] text-amber-100/85">若遇天候不佳，可移至紅磚館屋簷走廊下解謎</p>
+        </div>
+        <button type="button" onclick="closeModal('rain-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg">✕</button>
+      </div>
+      <div id="rain-modal-body" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       彈窗 3：重設遊戲進度確認框（取代原生 confirm）
+       ============================================================ -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="paper-card w-full max-w-[360px] rounded-2xl overflow-hidden fade-in-up">
+      <div class="brick-stripe"></div>
+      <div class="p-5 text-center space-y-3">
+        <div class="text-3xl">🚂</div>
+        <h3 class="font-serif font-bold text-lg text-wood">確定要重新開始旅程嗎？</h3>
+        <p class="text-sm text-ink/80 leading-relaxed">
+          這將會清除目前收集到的站長日誌殘頁、座標線索與返鄉車票內容，回到封面頁重新遊玩。
+        </p>
+        <div class="pt-2 grid grid-cols-2 gap-3">
+          <button type="button" onclick="closeModal('reset-modal')" class="py-2.5 rounded-xl font-medium text-sm bg-kraftDark text-wood hover:bg-amber-200 transition">
+            先不要
+          </button>
+          <button type="button" onclick="confirmResetGame()" class="py-2.5 rounded-xl font-bold text-sm bg-brick text-kraft hover:bg-brickDark transition shadow">
+            確認重設
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       底部浮動提示條 Toast（取代原生 alert）
+       ============================================================ -->
+  <div id="toast-box" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-[420px] transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-inner" class="rounded-xl px-4 py-3 text-sm font-medium shadow-xl border text-center bg-wood text-kraft border-amber-400/40"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ★ 學生維護設定區（GAME_CONFIG）★
+       上傳至 GitHub Pages 後，只要把圖片／音檔放進同一個資料夾（或 assets/），
+       並在下方填入對應的檔案路徑或 Google 表單連結即可，不需修改任何程式邏輯！
+       若留空字串 ""，系統會自動顯示內建的復古排版卡片與合成音效，確保零破圖。
+       ========================================================================= */
+    const GAME_CONFIG = {
+      // 1. 終章體驗滿意度回饋表單連結（請填入你們的 Google 表單網址）
+      feedbackFormUrl: "", // 範例："https://forms.gle/你的表單代碼"
+
+      // 2. 圖卡素材路徑（建議放於 GitHub 儲存庫的 assets/ 資料夾中）
+      images: {
+        prologue: "",       // 序章背景圖卡，範例："assets/prologue.jpg"
+        page1: "",          // 站長日誌・殘頁一圖卡，範例："assets/page1.jpg"
+        page2: "",          // 站長日誌・殘頁二圖卡，範例："assets/page2.jpg"
+        page3: "",          // 站長日誌・殘頁三圖卡，範例："assets/page3.jpg"
+        page4: "",          // 站長日誌・殘頁四圖卡，範例："assets/page4.jpg"
+        epilogue: "",       // 林站長最終道別圖卡，範例："assets/epilogue.jpg"
+        rainBackupSign: ""  // 第一關廣場歷史解說牌實拍圖，範例："assets/sign_rain.jpg"
+      },
+
+      // 3. 語音與音效素材路徑
+      audio: {
+        hakkaVoice: "",     // 第三關過關 5 秒大埔腔真實語音檔，範例："assets/hakka_home.m4a"
+        trainWhistle: ""    // 蒸氣火車汽笛音效檔（若留空則自動啟用內建 Web Audio 合成汽笛聲）
+      }
+    };
+
+    /* =========================================================================
+       遊戲劇本與關卡資料庫（嚴格對應《東勢謎軌：尋木之旅》完整企劃書）
+       ========================================================================= */
+    const STORAGE_KEY = "dongshi_mystery_track_state_v1";
+
+    const STAGES_DATA = {
+      stage1: {
+        num: 1,
+        code: "STAGE 01",
+        title: "序曲・失落的班次",
+        location: "園區入口廣場（舊火車站月台意象／火車頭周邊）",
+        props: "【復古名片式車票】、園區現場歷史解說牌",
+        npcName: "林站長",
+        npcRole: "舊站長守護靈",
+        npcIcon: "🧢",
+        dialogue: "「東勢線這條鐵路，當年可不是為了觀光蓋的，是為了把大雪山最珍貴的木頭送往全台灣。我記得通車那天全鎮都在放鞭炮，卻記不得它一共跑了幾個年頭。你幫我算算『停駛年份減去通車年份』，再把得到的兩位數，依序對應到車票背面的車站編號，讀出藏在站名旁的字，那就是這條鐵路曾經載運的靈魂！」",
+        placeholder: "請輸入兩個中文字的答案...",
+        hints: [
+          "找找廣場旁的東勢線歷史解說牌，東勢支線是在西元 1959 年通車、1991 年正式停駛的喔！",
+          "1991 減去 1959 會得到兩位數「32」，請依序找出車票背面「第 3 站」與「第 2 站」旁的隱藏字。"
+        ],
+        answers: ["檜木"],
+        wrongReply: "林站長輕輕推了推帽沿：「嗯……這好像不太對喔！檢查看看年份相減的結果，再對照車票背面的車站編號試試吧。」",
+        diaryTitle: "《站長日誌・殘頁一》",
+        diaryText: "「民國 48 年通車那日，大雪山的檜木香氣飄滿整座東勢街。那時街上戲院林立、酒家燈火通明，大家都叫這裡『小台北』。直到 80 年最後一班車鳴笛離站，繁華像是被載走了，月台一下子安靜了下來……」",
+        coordIndex: 1,
+        coordLabel: "方向鎖定",
+        coordValue: "紅磚館正面右側",
+        nextStep: "stage2",
+        nextBtnText: "前往第二關：紅磚館林業展區 →"
+      },
+      stage2: {
+        num: 2,
+        code: "STAGE 02",
+        title: "年輪・山林的重量",
+        location: "紅磚館內部（林業文化與舊時代工具展區）",
+        props: "【舊時代伐木工具圖鑑卡】（4 張）、館內林業展示板",
+        npcName: "阿坤伯",
+        npcRole: "在地老林業工人・記憶碎片",
+        npcIcon: "🪓",
+        dialogue: "「少年欸，以前在大雪山討生活，沒有怪手跟大卡車，全靠雙手跟兄弟的默契！每一棵大樹要順利運到東勢火車站，步驟絕對不能亂。我們這行有句老規矩：『敬山神、知進退』。把這四樣吃飯的傢伙，依照『上山砍樹到運下山』的正確順序排好，讀出每一張卡片口訣裡被『年輪』圈起來的字，你就懂我們這輩人對山林的體悟了。」",
+        placeholder: "請輸入四個字的體悟...",
+        hints: [
+          "砍倒大樹前必須先決定倒向，所以第一步是「手斧」；最後離開山區運往外地的一定是「運材火車」。",
+          "四張卡片的正確順序是「手斧 → 雙人鋸 → 木馬 → 運材火車」，照順序讀出卡片上被年輪圈起來的四個字吧！"
+        ],
+        answers: ["山林共生"],
+        wrongReply: "阿坤伯爽朗地笑了一聲：「少年欸，順序好像亂掉囉！想想大樹是怎麼一步步從山上運到車站的，再排一次看看！」",
+        diaryTitle: "《站長日誌・殘頁二》",
+        diaryText: "「阿坤伯常說，山林給了東勢人飯吃，但砍得太快，山也會累。禁伐之後林業退了場，鎮上雖然冷清了些，但大雪山重新長回鬱鬱蔥蔥。原來我們跟土地不是只有索取，懂得停下來守護，才是真正的『山林共生』。」",
+        coordIndex: 2,
+        coordLabel: "位置鎖定",
+        coordValue: "走廊第 2 個拱門旁",
+        nextStep: "stage3",
+        nextBtnText: "前往第三關：客家花布展區 →"
+      },
+      stage3: {
+        num: 3,
+        code: "STAGE 03",
+        title: "花布・記憶的經緯",
+        location: "紅磚館內部（客家傳統生活、服飾與花布展示區）",
+        props: "《站長日誌》第 3 頁字陣、【傳統客家花布透卡】、【大埔腔客語字卡】（6 張）",
+        npcName: "美英姊",
+        npcRole: "客家文史導覽員・記憶碎片",
+        npcIcon: "🌺",
+        dialogue: "「現在很多年輕人覺得花布太復古，客語也很難學，但東勢可是全台灣最珍貴的『大埔腔』客語重鎮呢！以前出外打拚的孩子，只要看到阿婆縫的花布、聽見這句話，眼眶就會紅。站長把這句話藏在日誌第 3 頁的紅磚字陣裡——記得把花布透卡上的『牡丹花蕊朝上』對齊紅框，找到中文意思後，再從字卡裡挑出最道地的東勢大埔腔說法告訴我吧！」",
+        placeholder: "請輸入三個字的大埔腔客語...",
+        hints: [
+          "花布透卡如果拿反會對出沒有意義的字喔！請確認透卡頂端的「牡丹朝上」三角記號與紅框上方對齊。",
+          "透卡框出的兩個中文是「回家」，請翻閱 6 張客語字卡，輸入對應「回家」的三個繁體客語用字。"
+        ],
+        answers: ["轉屋下"],
+        wrongReply: "美英姊親切地提醒：「別急喔～要先確認花布透卡有沒有朝上對齊，再用中文意思去對照客語字卡上的繁體客語寫法喔！」",
+        diaryTitle: "《站長日誌・殘頁三》",
+        diaryText: "「車站收起來以後，我最擔心的不是沒有火車，而是年輕人聽不懂阿婆講的話。美英姊說得對，語言就像花布的經線和緯線，只要還記得這聲『轉屋下』，不管走多遠，客庄的根就永遠不會斷。」",
+        coordIndex: 3,
+        coordLabel: "高度鎖定",
+        coordValue: "離地約腰部位置的印記",
+        nextStep: "stage4",
+        nextBtnText: "前往第四關：木雕文物與紅磚周邊 →"
+      },
+      stage4: {
+        num: 4,
+        code: "STAGE 04",
+        title: "雕紋・先民的祝福",
+        location: "紅磚館木雕文物展示區及館外紅磚建築周邊",
+        props: "《站長日誌》第 4 頁祈福歌謠、【客家木雕拓印卡】",
+        npcName: "林站長",
+        npcRole: "舊站長守護靈",
+        npcIcon: "🪵",
+        dialogue: "「最後一頁日誌，藏著打開『時光膠囊』的 4 位數字密碼。當年先民渡溪開墾東勢，環境艱辛，只能把心願刻進屋樑和門窗的木雕裡。我把這四個吉祥符號拓印在卡片上，請照著日誌裡的『開墾祈福歌』順序，先辨認對應的木雕圖案，再數一數拓印卡上每個圖案畫了幾個，就是膠囊的密碼鎖！」",
+        poem: "開墾山城求平安，四樣木雕刻心願：\n一求「事事」皆如意，二求「福氣」滿屋堂，\n三求「平安」保子孫，四求「多子」旺客庄。",
+        placeholder: "請輸入 4 位數字密碼...",
+        hints: [
+          "試試看國字諧音聯想：「柿」＝事、「蝠」＝福、「瓶」＝平，而裡面有很多籽的水果「石榴」就代表多子多孫！",
+          "請依照「柿子、蝙蝠、花瓶、石榴」的順序，數一數木雕拓印卡上各畫了幾個，組成一組 4 位數密碼。"
+        ],
+        answers: ["4518", "四五一八"],
+        wrongReply: "林站長仔細看了看密碼鎖：「喀答——好像還打不開呢！再照著祈福歌的順序，仔細清點拓印卡上四種圖案各自的數量吧。」",
+        diaryTitle: "《站長日誌・殘頁四》",
+        diaryText: "「先民刻在木頭上的每一筆祝福，都不是為了炫耀，而是為了讓後代在山城裡平安落地生根。現在四頁日誌都找回來了——快把你蒐集到的三段座標線索拼在一起，去紅磚牆邊打開那個等了三十多年的時光膠囊吧！」",
+        coordIndex: null,
+        nextStep: "finale",
+        nextBtnText: "彙整座標・尋找時光膠囊 →"
+      }
+    };
+
+    const STEP_META = {
+      cover:    { label: "封面", progress: 0 },
+      prologue: { label: "序章・缺頁的站長日誌", progress: 12 },
+      stage1:   { label: "第一關・序曲失落的班次", progress: 28 },
+      stage2:   { label: "第二關・年輪山林的重量", progress: 46 },
+      stage3:   { label: "第三關・花布記憶的經緯", progress: 64 },
+      stage4:   { label: "第四關・雕紋先民的祝福", progress: 82 },
+      finale:   { label: "終章・開啟時光膠囊", progress: 92 },
+      epilogue: { label: "結局・平安進站的列車", progress: 100 }
+    };
+
+    /* =========================================================================
+       狀態管理與 localStorage 自動存檔
+       ========================================================================= */
+    function getDefaultState() {
+      return {
+        currentStep: "cover",
+        solvedStages: { stage1: false, stage2: false, stage3: false, stage4: false },
+        unlockedPages: [],   // [1, 2, 3, 4]
+        unlockedCoords: [],  // [1, 2, 3]
+        openedHints: {},     // { "stage1-0": true }
+        capsuleUnlocked: false,
+        dialDigits: [0, 0, 0, 0],
+        ticketDest: "我的家鄉・下一站",
+        ticketMessage: "",
+        soundEnabled: true
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // 靜默處理無痕模式或儲存空間受限情形
+      }
+    }
+
+    /* =========================================================================
+       Web Audio API 合成音效引擎（蒸氣火車汽笛、過關木質鈴聲、客語柔音備援）
+       ========================================================================= */
+    let audioCtx = null;
+    let activeAudioEl = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    /**
+     * 播放蒸氣火車汽笛聲：若 GAME_CONFIG 有設定外部音檔則優先播放，
+     * 否則以 Web Audio API 合成溫暖懷舊的雙和弦蒸氣汽笛與蒸汽嘶鳴。
+     */
+    function playTrainWhistle(gentle = false) {
+      if (!state.soundEnabled) return;
+
+      if (GAME_CONFIG.audio.trainWhistle) {
+        try {
+          const audio = new Audio(GAME_CONFIG.audio.trainWhistle);
+          audio.volume = gentle ? 0.55 : 0.75;
+          audio.play().catch(() => synthesizeSteamWhistle(gentle));
+          return;
+        } catch (e) {
+          // 改用合成音
+        }
+      }
+      synthesizeSteamWhistle(gentle);
+    }
+
+    function synthesizeSteamWhistle(gentle = false) {
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const duration = gentle ? 2.8 : 2.3;
+        const masterGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(980, now);
+        filter.frequency.linearRampToValueAtTime(720, now + duration);
+
+        masterGain.gain.setValueAtTime(0.001, now);
+        masterGain.gain.exponentialRampToValueAtTime(gentle ? 0.14 : 0.19, now + 0.35);
+        masterGain.gain.setValueAtTime(gentle ? 0.13 : 0.17, now + duration - 0.7);
+        masterGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        filter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        // 懷舊蒸氣火車三音笛和弦（Eb4 / G4 / Bb4）
+        const freqs = gentle ? [293.66, 369.99, 440.0] : [311.13, 392.0, 466.16];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const oscGain = ctx.createGain();
+          osc.type = idx === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f * 0.96, now);
+          osc.frequency.exponentialRampToValueAtTime(f, now + 0.28);
+          osc.frequency.linearRampToValueAtTime(f * 0.985, now + duration);
+
+          oscGain.gain.setValueAtTime(idx === 0 ? 0.5 : 0.35, now);
+          osc.connect(oscGain);
+          oscGain.connect(filter);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        });
+
+        // 柔和蒸氣白噪音
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * 0.18;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const band = ctx.createBiquadFilter();
+        band.type = "bandpass";
+        band.frequency.value = 1400;
+        band.Q.value = 1.6;
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.001, now);
+        noiseGain.gain.linearRampToValueAtTime(0.05, now + 0.3);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(band);
+        band.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + duration);
+      } catch (e) {}
+    }
+
+    /** 過關溫暖木琴和弦提示音 */
+    function playSuccessChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          const start = now + i * 0.09;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.12, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    /** 撥動密碼鎖喀答聲 */
+    function playLockClick() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.045);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } catch (e) {}
+    }
+
+    /** 第三關大埔腔客語語音播放器（支援真實音檔與優雅內建備援） */
+    function playHakkaVoice(btnId) {
+      const btn = document.getElementById(btnId);
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        activeAudioEl = null;
+      }
+
+      const startWave = () => { if (btn) btn.classList.add("playing"); };
+      const stopWave = () => { if (btn) btn.classList.remove("playing"); };
+
+      if (GAME_CONFIG.audio.hakkaVoice) {
+        try {
+          const audio = new Audio(GAME_CONFIG.audio.hakkaVoice);
+          activeAudioEl = audio;
+          startWave();
+          audio.onended = stopWave;
+          audio.onerror = () => playHakkaFallback(startWave, stopWave);
+          audio.play().catch(() => playHakkaFallback(startWave, stopWave));
+          return;
+        } catch (e) {
+          // 進入備援
+        }
+      }
+      playHakkaFallback(startWave, stopWave);
+    }
+
+    function playHakkaFallback(startWave, stopWave) {
+      startWave();
+      // 播放溫暖三音節提示音呼應「轉・屋・下」
+      if (state.soundEnabled) {
+        try {
+          const ctx = ensureAudioContext();
+          if (ctx) {
+            const now = ctx.currentTime;
+            const melody = [
+              { f: 440, t: 0, d: 0.35 },
+              { f: 523.25, t: 0.35, d: 0.35 },
+              { f: 587.33, t: 0.7, d: 0.65 }
+            ];
+            melody.forEach(n => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.value = n.f;
+              gain.gain.setValueAtTime(0.001, now + n.t);
+              gain.gain.exponentialRampToValueAtTime(0.11, now + n.t + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + n.t);
+              osc.stop(now + n.t + n.d + 0.05);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // 嘗試使用瀏覽器語音輔助提示並顯示發音指引
+      showToast("🔊 大埔腔讀音：轉屋下喔！（zon^ vugˋ ha+，近似「轉屋哈喔！」）", 4200);
+      setTimeout(stopWave, 2200);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateSoundButton();
+      showToast(state.soundEnabled ? "🔊 已開啟車站音效" : "🔇 已靜音");
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById("sound-toggle-btn");
+      if (btn) btn.textContent = state.soundEnabled ? "🔊" : "🔇";
+    }
+
+    /* =========================================================================
+       共用 UI 工具（Toast、Modal、圖卡安全渲染）
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(message, duration = 2600) {
+      const box = document.getElementById("toast-box");
+      const inner = document.getElementById("toast-inner");
+      if (!box || !inner) return;
+      inner.textContent = message;
+      box.classList.remove("opacity-0", "translate-y-4");
+      box.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-4");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, duration);
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    function confirmResetGame() {
+      closeModal("reset-modal");
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = getDefaultState();
+      saveState();
+      render();
+      showToast("🚂 已重設進度，準備重新啟程！");
+    }
+
+    /**
+     * 圖卡渲染輔助函式：若 GAME_CONFIG 有設定圖片路徑就載入圖片，
+     * 載入失敗或未設定時自動隱藏圖片區並維持優雅排版，絕無破圖。
+     */
+    function renderOptionalImage(imgPath, altText, caption = "") {
+      if (!imgPath) return "";
+      return `
+        <figure class="rounded-xl overflow-hidden border border-brick/25 bg-wood/10 mb-3">
+          <img
+            src="${escapeHtml(imgPath)}"
+            alt="${escapeHtml(altText)}"
+            class="w-full h-auto object-cover"
+            onerror="this.closest('figure').style.display='none';"
+          />
+          ${caption ? `<figcaption class="px-3 py-1.5 text-[11px] text-center bg-wood/10 text-ink/75">${escapeHtml(caption)}</figcaption>` : ""}
+        </figure>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* =========================================================================
+       彈窗內容渲染：站長日誌 & 雨天備案
+       ========================================================================= */
+    function openDiaryModal() {
+      const body = document.getElementById("diary-modal-body");
+      const coords = [
+        { idx: 1, title: "座標線索一・方向鎖定", val: "紅磚館正面右側" },
+        { idx: 2, title: "座標線索二・位置鎖定", val: "走廊第 2 個拱門旁" },
+        { idx: 3, title: "座標線索三・高度鎖定", val: "離地約腰部位置的印記" }
+      ];
+
+      const coordHtml = `
+        <div class="rounded-xl p-3.5 bg-brick/10 border border-brick/25">
+          <div class="text-xs font-bold text-brick tracking-wider mb-2 flex items-center gap-1.5">
+            <span>📍</span><span>時光膠囊座標碎片（${state.unlockedCoords.length} / 3）</span>
+          </div>
+          <div class="space-y-1.5">
+            ${coords.map(c => {
+              const found = state.unlockedCoords.includes(c.idx);
+              return `
+                <div class="flex items-center justify-between text-xs px-2.5 py-2 rounded-lg ${found ? "bg-white/80 text-wood font-bold border border-brick/20" : "bg-black/5 text-ink/45"}">
+                  <span>${c.title}</span>
+                  <span>${found ? c.val : "尚未解鎖"}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      const pagesHtml = [1, 2, 3, 4].map(num => {
+        const s = STAGES_DATA["stage" + num];
+        const unlocked = state.unlockedPages.includes(num);
+        if (!unlocked) {
+          return `
+            <div class="rounded-xl p-4 border border-dashed border-ink/25 bg-black/5 text-center">
+              <div class="font-serif font-bold text-sm text-ink/50">殘頁 ${num}（尚未尋回）</div>
+              <div class="text-xs text-ink/40 mt-1">完成第 ${num} 關即可拼回此頁日誌</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="xuan-paper rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-serif font-bold text-sm text-brick">${s.diaryTitle}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-brick/15 text-brick font-medium">已尋回</span>
+            </div>
+            ${renderOptionalImage(GAME_CONFIG.images["page" + num], s.diaryTitle)}
+            <p class="font-serif text-sm leading-7 text-wood">${s.diaryText}</p>
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = coordHtml + `<div class="space-y-3">${pagesHtml}</div>`;
+      document.getElementById("diary-modal").classList.remove("hidden");
+    }
+
+    function openRainModal() {
+      const body = document.getElementById("rain-modal-body");
+      const customImg = renderOptionalImage(
+        GAME_CONFIG.images.rainBackupSign,
+        "東勢線歷史解說牌實拍圖",
+        "現場實拍：園區廣場東勢線歷史解說牌"
+      );
+
+      body.innerHTML = `
+        <div class="text-xs text-ink/75 leading-relaxed">
+          下雨天不用淋雨看廣場牌子！以下完整收錄園區入口廣場的東勢支線歷史資訊，請搭配【復古名片式車票】於紅磚館屋簷走廊解謎：
+        </div>
+        ${customImg}
+        <!-- 復古鐵道解說牌視覺資訊卡（開箱即用零破圖） -->
+        <div class="rounded-xl overflow-hidden border-2 border-wood bg-[#2F2118] text-kraft shadow-lg">
+          <div class="bg-brick px-4 py-2.5 flex items-center justify-between">
+            <span class="font-serif font-bold text-sm tracking-wider">臺鐵東勢支線歷史沿革</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-black/25">園區廣場解說牌</span>
+          </div>
+          <div class="p-4 space-y-3 text-sm leading-relaxed">
+            <p class="text-amber-100/90 text-xs">
+              東勢線為戰後臺灣重要的林業與客貨運支線，自豐原站分歧，串聯朴口、石岡、梅子直抵東勢站，肩負大雪山珍貴林木外運重任，亦見證山城「小台北」的繁華歲月。
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="rounded-lg bg-white/10 p-3 text-center border border-amber-400/25">
+                <div class="text-[11px] text-amber-200/80">正式通車年份</div>
+                <div class="font-serif font-bold text-lg text-lanternSoft mt-0.5">西元 1959 年</div>
+                <div class="text-[11px] opacity-75">民國 48 年 1 月 12 日</div>
+              </div>
+              <div class="rounded-lg bg-white/10 p-3 text-center border border-amber-400/25">
+                <div class="text-[11px] text-amber-200/80">正式停駛年份</div>
+                <div class="font-serif font-bold text-lg text-lanternSoft mt-0.5">西元 1991 年</div>
+                <div class="text-[11px] opacity-75">民國 80 年 8 月 31 日</div>
+              </div>
+            </div>
+            <div class="text-[11px] text-center text-amber-200/75 pt-1">
+              ※ 其餘第 2～4 關與終章皆位於紅磚館室內或遮蔽拱門走廊，不受雨勢影響。
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("rain-modal").classList.remove("hidden");
+    }
+
+    /* =========================================================================
+       核心畫面切換與渲染邏輯
+       ========================================================================= */
+    function goToStep(step, withWhistle = false) {
+      state.currentStep = step;
+      saveState();
+      if (withWhistle) {
+        playTrainWhistle(step === "epilogue");
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateChrome() {
+      const nav = document.getElementById("top-nav");
+      const label = document.getElementById("nav-stage-label");
+      const bar = document.getElementById("nav-progress-bar");
+      const badge = document.getElementById("diary-badge");
+      const body = document.body;
+
+      // 封面頁隱藏頂部列
+      if (state.currentStep === "cover") {
+        nav.classList.add("hidden");
+      } else {
+        nav.classList.remove("hidden");
+      }
+
+      // 結局切換溫暖陽光模式，其餘保持夜間煤油燈模式
+      if (state.currentStep === "epilogue") {
+        body.classList.remove("evening-mode");
+        body.classList.add("daylight-mode");
+        nav.className = "sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-700 bg-[#FFF7E8]/90 border-brick/20 text-wood";
+      } else {
+        body.classList.add("evening-mode");
+        body.classList.remove("daylight-mode");
+        nav.className = "sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-700 bg-woodDark/90 border-amber-500/25 text-kraft" + (state.currentStep === "cover" ? " hidden" : "");
+      }
+
+      const meta = STEP_META[state.currentStep] || STEP_META.cover;
+      label.textContent = meta.label;
+      if (state.currentStep === "epilogue") {
+        label.classList.remove("text-lanternSoft");
+        label.classList.add("text-brick");
+      } else {
+        label.classList.add("text-lanternSoft");
+        label.classList.remove("text-brick");
+      }
+      bar.style.width = meta.progress + "%";
+
+      // 日誌徽章數
+      const count = state.unlockedPages.length;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      updateSoundButton();
+    }
+
+    function render() {
+      updateChrome();
+      const container = document.getElementById("main-content");
+      const step = state.currentStep;
+
+      if (step === "cover") {
+        container.innerHTML = renderCoverView();
+      } else if (step === "prologue") {
+        container.innerHTML = renderPrologueView();
+      } else if (["stage1", "stage2", "stage3", "stage4"].includes(step)) {
+        container.innerHTML = renderStageView(step);
+      } else if (step === "finale") {
+        container.innerHTML = renderFinaleView();
+      } else if (step === "epilogue") {
+        container.innerHTML = renderEpilogueView();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       1. 封面頁
+       ------------------------------------------------------------------------- */
+    function renderCoverView() {
+      const hasProgress = state.unlockedPages.length > 0;
+      return `
+        <section class="flex-1 flex flex-col justify-center items-center py-6 fade-in-up">
+          <div class="w-full paper-card rounded-3xl overflow-hidden border border-amber-500/30">
+            <div class="brick-stripe"></div>
+
+            <!-- 頂部復古車站徽章插畫（內聯 SVG） -->
+            <div class="bg-gradient-to-b from-wood to-[#3A2218] px-6 pt-8 pb-7 text-center text-kraft relative overflow-hidden">
+              <div class="absolute inset-0 opacity-20" style="background: radial-gradient(circle at 50% 35%, #F59E0B, transparent 65%);"></div>
+              <div class="relative z-10 flex flex-col items-center">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] tracking-[0.2em] border border-amber-400/40 text-amber-200 bg-black/25 mb-4">
+                  東勢舊火車站・沉浸式實境解謎
+                </span>
+
+                <!-- 煤油燈與蒸氣火車頭復古圖徽 SVG -->
+                <div class="w-24 h-24 rounded-full bg-amber-500/15 border-2 border-amber-400/40 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(245,158,11,0.35)]">
+                  <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="40" cy="40" r="34" stroke="#FCD34D" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>
+                    <!-- 鐵軌意象 -->
+                    <path d="M18 60H62M24 55H56" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                    <!-- 蒸氣火車簡影 -->
+                    <rect x="23" y="34" width="34" height="17" rx="3" fill="#8B3A2B" stroke="#FCD34D" stroke-width="1.8"/>
+                    <rect x="27" y="24" width="12" height="10" rx="1.5" fill="#F5ECD7" stroke="#FCD34D" stroke-width="1.5"/>
+                    <rect x="46" y="26" width="6" height="8" rx="1" fill="#2C1A12" stroke="#FCD34D" stroke-width="1.5"/>
+                    <circle cx="31" cy="52" r="4.2" fill="#2C1A12" stroke="#FCD34D" stroke-width="1.8"/>
+                    <circle cx="49" cy="52" r="4.2" fill="#2C1A12" stroke="#FCD34D" stroke-width="1.8"/>
+                    <!-- 煤油燈光芒煙霧 -->
+                    <circle cx="49" cy="20" r="3" fill="#FCD34D" opacity="0.85"/>
+                    <circle cx="55" cy="15" r="2" fill="#F59E0B" opacity="0.7"/>
+                  </svg>
+                </div>
+
+                <h1 class="font-serif font-black text-3xl tracking-wider text-kraft drop-shadow">
+                  東勢謎軌：尋木之旅
+                </h1>
+                <p class="mt-2.5 text-xs sm:text-sm text-amber-100/85 leading-relaxed max-w-[300px]">
+                  東勢客家文化園區・大雪山林業與大埔腔客庄實境解謎
+                </p>
+              </div>
+            </div>
+
+            <!-- 下半部任務簡介與開始按鈕 -->
+            <div class="p-6 space-y-5 text-center">
+              <div class="xuan-paper rounded-xl p-4 text-left space-y-2">
+                <p class="font-serif text-sm text-wood leading-relaxed italic">
+                  「鐵路停駛並不是終點。只要還有人走進這片紅磚牆，記得山林怎麼滋養我們、聽得懂一聲『轉屋下』，東勢的故事就會一直開往下一站。」
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-xs text-ink/80">
+                <div class="rounded-xl bg-black/5 py-2.5 px-1">
+                  <div class="font-bold text-brick">4 大關卡</div>
+                  <div class="text-[11px] mt-0.5">實景互動解謎</div>
+                </div>
+                <div class="rounded-xl bg-black/5 py-2.5 px-1">
+                  <div class="font-bold text-brick">60～90 分</div>
+                  <div class="text-[11px] mt-0.5">建議 2～4 人</div>
+                </div>
+                <div class="rounded-xl bg-black/5 py-2.5 px-1">
+                  <div class="font-bold text-brick">自動存檔</div>
+                  <div class="text-[11px] mt-0.5">切頁不遺失</div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="goToStep('prologue', true)"
+                  class="w-full py-4 rounded-2xl font-serif font-bold text-base tracking-wider bg-gradient-to-r from-brick to-[#A64635] text-kraft shadow-[0_8px_20px_rgba(139,58,43,0.45)] hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2"
+                >
+                  <span>🏮</span>
+                  <span>翻開日誌・開始旅程</span>
+                </button>
+                <p class="text-[11px] text-ink/60">
+                  建議開啟手機音量，體驗蒸氣火車汽笛與大埔腔語音
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       2. 序章：翻開缺頁的站長日誌
+       ------------------------------------------------------------------------- */
+    function renderPrologueView() {
+      return `
+        <section class="space-y-4 fade-in-up">
+          <div class="paper-card rounded-2xl overflow-hidden">
+            <div class="brick-stripe"></div>
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-widest bg-brick text-kraft">PROLOGUE</span>
+                <span class="text-xs text-ink/65">📍 東勢客家文化園區廣場</span>
+              </div>
+
+              <h2 class="font-serif font-black text-2xl text-wood">序章：翻開缺頁的站長日誌</h2>
+
+              ${renderOptionalImage(GAME_CONFIG.images.prologue, "序章背景圖卡")}
+
+              <!-- 情境旁白 -->
+              <div class="xuan-paper rounded-xl p-4 space-y-3 text-sm leading-7 text-wood font-serif">
+                <div class="text-xs font-sans font-bold text-brick tracking-wider">【情境旁白】</div>
+                <p>
+                  多年沒回東勢的你，趁著難得的假期回到童年最熟悉的「舊火車站」——如今的東勢客家文化園區。整理外公留下的舊木箱時，你意外翻出一本泛黃的《東勢站長日誌》，翻開卻發現中間硬生生缺了四頁。
+                </p>
+                <p class="text-brick font-medium">
+                  當你站在廣場上翻開扉頁的瞬間，螢幕閃爍起微弱溫暖的煤油燈光，耳邊彷彿響起一陣遙遠而低沉的蒸氣火車鳴笛聲……
+                </p>
+              </div>
+
+              <!-- 林站長對話框 -->
+              <div class="rounded-2xl bg-wood text-kraft p-4 space-y-2.5 shadow-inner border border-amber-500/30">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-xl shrink-0">🧢</div>
+                  <div>
+                    <div class="font-serif font-bold text-lanternSoft text-sm">林站長</div>
+                    <div class="text-[11px] text-amber-100/70">舊站長守護靈</div>
+                  </div>
+                </div>
+                <p class="font-serif text-sm leading-7 text-kraft/95">
+                  「年輕人，你手裡拿著的……是我的日誌嗎？自從最後一班列車開出月台後，鐵道拆了、木頭不運了，年輕人也一個個搭車離開。我的記憶散落在這座園區裡，怎麼也想不起來當年和大家一起埋下的『時光膠囊』到底藏在哪塊紅磚裡。可以幫我找回缺掉的四頁日誌嗎？只要拼回東勢的記憶，我就能安心下班了。」
+                </p>
+              </div>
+
+              <!-- 系統導引 -->
+              <div class="rounded-xl bg-amber-900/10 border border-amber-800/20 p-3.5 text-xs text-ink leading-relaxed">
+                <strong class="text-brick">【任務啟動】</strong>請前往「園區入口廣場（舊火車站月台意象／火車頭周邊）」，拿出實體解謎包中的<strong>【復古名片式車票】</strong>，展開第一關調查！
+              </div>
+
+              <button
+                type="button"
+                onclick="goToStep('stage1')"
+                class="w-full py-3.5 rounded-xl font-serif font-bold text-base bg-brick text-kraft hover:bg-brickDark active:scale-[0.98] transition shadow-lg"
+              >
+                前往第一關：園區入口廣場 →
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       3. 主線四大關卡通用渲染（STAGE 01 ～ STAGE 04）
+       ------------------------------------------------------------------------- */
+    function renderStageView(stageKey) {
+      const s = STAGES_DATA[stageKey];
+      const isSolved = !!state.solvedStages[stageKey];
+
+      // 第一關專屬雨天備案快捷鈕
+      const rainQuickBtn = stageKey === "stage1" ? `
+        <button
+          type="button"
+          onclick="openRainModal()"
+          class="mt-2 w-full py-2 px-3 rounded-lg bg-moss/15 border border-moss/35 text-moss text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-moss/25 active:scale-[0.98] transition"
+        >
+          <span>☔</span><span>下雨了？開啟解說牌雨備</span>
+        </button>
+      ` : "";
+
+      // 第四關專屬【開墾祈福歌】宣紙框
+      const poemBlock = s.poem ? `
+        <div class="xuan-paper rounded-xl p-4 text-center space-y-2">
+          <div class="inline-block px-3 py-0.5 rounded-full bg-brick/15 text-brick text-xs font-bold tracking-wider">
+            日誌第 4 頁・開墾祈福歌
+          </div>
+          <p class="font-serif font-bold text-[15px] leading-8 text-wood whitespace-pre-line">${s.poem}</p>
+        </div>
+      ` : "";
+
+      // 兩段式展開提示按鈕
+      const hintsHtml = s.hints.map((hintText, idx) => {
+        const key = `${stageKey}-${idx}`;
+        const isOpen = !!state.openedHints[key];
+        const prevOpen = idx === 0 || !!state.openedHints[`${stageKey}-${idx - 1}`];
+
+        return `
+          <div class="rounded-xl border border-ink/15 overflow-hidden bg-white/55">
+            <button
+              type="button"
+              onclick="toggleHint('${stageKey}', ${idx})"
+              class="w-full px-3.5 py-2.5 text-left text-xs font-bold flex items-center justify-between text-ink hover:bg-amber-900/5 transition"
+            >
+              <span class="flex items-center gap-1.5">
+                <span>💡</span>
+                <span>提示 ${s.num}-${idx + 1}${idx === 1 && !prevOpen ? "（建議先看提示 " + s.num + "-1）" : ""}</span>
+              </span>
+              <span class="text-[11px] text-brick">${isOpen ? "收合 ▲" : "展開 ▼"}</span>
+            </button>
+            ${isOpen ? `
+              <div class="px-3.5 pb-3 pt-1 text-xs leading-6 text-wood border-t border-ink/10 bg-amber-50/70 fade-in-up">
+                ${hintText}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      // 過關後解鎖區塊
+      let unlockedHtml = "";
+      if (isSolved) {
+        // 第三關專屬大埔腔語音播放器
+        const hakkaPlayer = stageKey === "stage3" ? `
+          <div class="rounded-xl bg-brick/10 border border-brick/30 p-3.5 space-y-2">
+            <div class="text-xs font-bold text-brick flex items-center gap-1.5">
+              <span>🎙️</span><span>解鎖東勢大埔腔語音記憶</span>
+            </div>
+            <button
+              type="button"
+              id="hakka-voice-btn"
+              onclick="playHakkaVoice('hakka-voice-btn')"
+              class="w-full py-3 px-4 rounded-xl bg-white border border-brick/30 shadow-sm hover:bg-amber-50 active:scale-[0.98] transition flex items-center justify-between gap-3"
+            >
+              <div class="flex items-center gap-2.5 text-left">
+                <span class="w-9 h-9 rounded-full bg-brick text-kraft flex items-center justify-center text-sm shrink-0">▶</span>
+                <div>
+                  <div class="font-serif font-bold text-sm text-wood">播放語音：轉屋下喔！</div>
+                  <div class="text-[11px] text-ink/70">大埔腔讀音：zon^ vugˋ ha+</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 h-7 shrink-0" aria-hidden="true">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+            </button>
+          </div>
+        ` : "";
+
+        // 終章座標線索卡片（第 1～3 關有）
+        const coordCard = s.coordIndex ? `
+          <div class="rounded-xl bg-wood text-kraft p-3.5 flex items-center justify-between gap-3 border border-amber-400/35">
+            <div>
+              <div class="text-[11px] text-amber-200/80">📍 獲得終章座標線索 ${s.coordIndex}（${s.coordLabel}）</div>
+              <div class="font-serif font-bold text-base text-lanternSoft mt-0.5">${s.coordValue}</div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 shrink-0">已收入日誌</span>
+          </div>
+        ` : "";
+
+        unlockedHtml = `
+          <div id="unlocked-panel" class="paper-card rounded-2xl overflow-hidden border-2 border-amber-500/60 fade-in-up">
+            <div class="bg-gradient-to-r from-brick to-[#A64635] px-4 py-2.5 text-kraft flex items-center justify-between">
+              <span class="font-serif font-bold text-sm">✨ 解鎖成功！找回記憶殘頁</span>
+              <span class="text-xs opacity-90">${s.code} CLEAR</span>
+            </div>
+            <div class="p-5 space-y-4">
+              ${hakkaPlayer}
+
+              <div class="xuan-paper rounded-xl p-4 space-y-2.5">
+                <div class="font-serif font-bold text-base text-brick">${s.diaryTitle}</div>
+                ${renderOptionalImage(GAME_CONFIG.images["page" + s.num], s.diaryTitle)}
+                <p class="font-serif text-sm leading-7 text-wood">${s.diaryText}</p>
+              </div>
+
+              ${coordCard}
+
+              <button
+                type="button"
+                onclick="goToStep('${s.nextStep}')"
+                class="w-full py-3.5 rounded-xl font-serif font-bold text-base bg-brick text-kraft hover:bg-brickDark active:scale-[0.98] transition shadow-lg"
+              >
+                ${s.nextBtnText}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="space-y-4 fade-in-up">
+          <!-- 關卡主卡片 -->
+          <div class="paper-card rounded-2xl overflow-hidden">
+            <div class="brick-stripe"></div>
+            <div class="p-5 space-y-4">
+              <!-- 頂部關卡編號與標題 -->
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-widest bg-brick text-kraft">${s.code}</span>
+                  ${isSolved ? `<span class="text-xs font-bold text-moss">✔ 已破關</span>` : `<span class="text-xs text-ink/60">第 ${s.num} / 4 關</span>`}
+                </div>
+                <h2 class="font-serif font-black text-2xl text-wood mt-2">${s.title}</h2>
+              </div>
+
+              <!-- 地點與道具資訊盒 -->
+              <div class="rounded-xl bg-amber-900/10 border border-amber-900/15 p-3.5 space-y-1.5 text-xs text-ink">
+                <div class="flex items-start gap-2">
+                  <span class="shrink-0">📍</span>
+                  <span><strong>解謎地點：</strong>${s.location}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="shrink-0">🎒</span>
+                  <span><strong>使用道具：</strong>${s.props}</span>
+                </div>
+                ${rainQuickBtn}
+              </div>
+
+              <!-- NPC 劇情台詞 -->
+              <div class="rounded-2xl bg-wood text-kraft p-4 space-y-2.5 border border-amber-500/25">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-xl shrink-0">${s.npcIcon}</div>
+                  <div>
+                    <div class="font-serif font-bold text-lanternSoft text-sm">${s.npcName}</div>
+                    <div class="text-[11px] text-amber-100/70">${s.npcRole}</div>
+                  </div>
+                </div>
+                <p class="font-serif text-sm leading-7 text-kraft/95">${s.dialogue}</p>
+              </div>
+
+              ${poemBlock}
+
+              <!-- 答案輸入區 -->
+              ${!isSolved ? `
+                <form onsubmit="submitStageAnswer(event, '${stageKey}')" class="space-y-2.5 pt-1">
+                  <label for="answer-input" class="block text-xs font-bold text-wood tracking-wide">
+                    ✍️ 輸入解謎答案
+                  </label>
+                  <div id="answer-row" class="flex gap-2">
+                    <input
+                      id="answer-input"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="${s.placeholder}"
+                      class="flex-1 min-w-0 px-3.5 py-3 rounded-xl bg-white border-2 border-brick/35 text-wood font-bold text-base focus:outline-none focus:border-brick shadow-inner"
+                    />
+                    <button
+                      type="submit"
+                      class="px-5 py-3 rounded-xl font-bold text-sm bg-brick text-kraft hover:bg-brickDark active:scale-95 transition shrink-0 shadow"
+                    >
+                      提交
+                    </button>
+                  </div>
+                  <div id="wrong-feedback" class="hidden rounded-xl bg-red-900/10 border border-red-800/25 px-3.5 py-2.5 text-xs text-brick font-medium leading-relaxed"></div>
+                </form>
+
+                <!-- 兩段式防卡關提示 -->
+                <div class="space-y-2 pt-2 border-t border-ink/15">
+                  <div class="text-[11px] font-bold text-ink/65 tracking-wider">卡關了嗎？點開漸進式提示</div>
+                  ${hintsHtml}
+                </div>
+              ` : `
+                <div class="rounded-xl bg-moss/15 border border-moss/30 px-4 py-2.5 text-xs text-moss font-bold flex items-center justify-between">
+                  <span>✔ 本關解答：${s.answers[0]}</span>
+                  <span>日誌殘頁已收錄</span>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- 過關解鎖卡片 -->
+          ${unlockedHtml}
+        </section>
+      `;
+    }
+
+    function toggleHint(stageKey, idx) {
+      const key = `${stageKey}-${idx}`;
+      state.openedHints[key] = !state.openedHints[key];
+      saveState();
+      render();
+    }
+
+    function submitStageAnswer(event, stageKey) {
+      event.preventDefault();
+      const input = document.getElementById("answer-input");
+      const feedback = document.getElementById("wrong-feedback");
+      const row = document.getElementById("answer-row");
+      if (!input) return;
+
+      // 自動去除前後空白與全形空白
+      const val = input.value.replace(/[\s\u3000]+/g, "").trim();
+      const s = STAGES_DATA[stageKey];
+
+      if (!val) {
+        showToast("請先輸入答案再提交喔！");
+        return;
+      }
+
+      if (s.answers.includes(val)) {
+        state.solvedStages[stageKey] = true;
+        if (!state.unlockedPages.includes(s.num)) {
+          state.unlockedPages.push(s.num);
+          state.unlockedPages.sort((a, b) => a - b);
+        }
+        if (s.coordIndex && !state.unlockedCoords.includes(s.coordIndex)) {
+          state.unlockedCoords.push(s.coordIndex);
+          state.unlockedCoords.sort((a, b) => a - b);
+        }
+        saveState();
+        playSuccessChime();
+        render();
+        showToast(`✨ 答對了！解鎖《站長日誌・殘頁${["一","二","三","四"][s.num - 1]}》`);
+        setTimeout(() => {
+          const panel = document.getElementById("unlocked-panel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      } else {
+        if (feedback) {
+          feedback.textContent = s.wrongReply;
+          feedback.classList.remove("hidden");
+        }
+        if (row) {
+          row.classList.remove("shake-x");
+          void row.offsetWidth;
+          row.classList.add("shake-x");
+        }
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       4. 終章（FINALE｜開啟「時光膠囊」）
+       ------------------------------------------------------------------------- */
+    function renderFinaleView() {
+      const unlocked = state.capsuleUnlocked;
+      const d = state.dialDigits || [0, 0, 0, 0];
+
+      // 數位密碼鎖轉盤區（或已解鎖後的時光膠囊內容）
+      const capsuleSection = !unlocked ? `
+        <div class="rounded-2xl bg-wood text-kraft p-5 space-y-4 border border-amber-500/35 shadow-inner">
+          <div class="text-center space-y-1">
+            <div class="text-xs text-amber-200/80 tracking-widest">TIME CAPSULE LOCK</div>
+            <h3 class="font-serif font-bold text-lg text-lanternSoft">🔐 開啟「時光膠囊」四位數密碼鎖</h3>
+            <p class="text-xs text-kraft/75 leading-relaxed">
+              若現場有實體木箱可同步撥鎖；亦可直接撥動下方轉盤輸入第四關獲得的密碼，開啟數位時光膠囊！
+            </p>
+          </div>
+
+          <!-- 四位數觸控轉盤 -->
+          <div class="grid grid-cols-4 gap-2.5 max-w-[280px] mx-auto pt-1">
+            ${[0, 1, 2, 3].map(idx => `
+              <div class="flex flex-col items-center bg-black/35 rounded-xl p-1.5 border border-amber-400/30">
+                <button type="button" onclick="spinDial(${idx}, 1)" aria-label="增加第${idx+1}碼" class="w-full py-1.5 text-amber-300 hover:bg-white/10 rounded-lg text-xs font-bold active:scale-90">▲</button>
+                <div class="font-serif font-black text-2xl py-1 text-kraft select-none">${d[idx]}</div>
+                <button type="button" onclick="spinDial(${idx}, -1)" aria-label="減少第${idx+1}碼" class="w-full py-1.5 text-amber-300 hover:bg-white/10 rounded-lg text-xs font-bold active:scale-90">▼</button>
+              </div>
+            `).join("")}
+          </div>
+
+          <button
+            type="button"
+            onclick="tryUnlockCapsule()"
+            class="w-full py-3.5 rounded-xl font-serif font-bold text-base bg-gradient-to-r from-lantern to-amber-600 text-woodDark shadow-lg hover:brightness-110 active:scale-[0.98] transition"
+          >
+            撥動轉盤・解鎖時光膠囊
+          </button>
+
+          <div class="text-center">
+            <button type="button" onclick="quickFillCapsule()" class="text-[11px] underline text-amber-200/75 hover:text-amber-200">
+              忘記密碼？點此查看提示（第四關答案）
+            </button>
+          </div>
+        </div>
+      ` : `
+        <div class="space-y-4 fade-in-up">
+          <!-- 內容物 1：台灣檜木香片書籤 -->
+          <div class="rounded-xl bg-gradient-to-r from-[#5C3A21] to-[#7D4F2D] text-kraft p-4 flex items-center gap-3.5 border border-amber-300/35 shadow">
+            <div class="w-12 h-12 rounded-xl bg-amber-200/20 flex items-center justify-center text-2xl shrink-0">🌲</div>
+            <div>
+              <div class="text-[11px] text-amber-200 tracking-wider">時光膠囊紀念物 01</div>
+              <div class="font-serif font-bold text-base">台灣檜木香片書籤</div>
+              <p class="text-xs text-kraft/85 mt-0.5 leading-relaxed">
+                以大雪山林業記憶為名的自然檜木香氣（若採自助 QR 模式，可憑此畫面或於服務台兌換紀念書籤）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 內容物 2：《1991 年寫給未來青年的信》 -->
+          <div class="xuan-paper rounded-2xl p-5 space-y-3 relative">
+            <div class="flex items-center justify-between border-b border-brick/20 pb-2">
+              <span class="font-serif font-bold text-base text-brick">✉️ 《1991 年寫給未來青年的信》</span>
+              <span class="text-[11px] text-ink/60">民國 80 年夏</span>
+            </div>
+            <p class="font-serif text-sm leading-8 text-wood">
+              「致未來的年輕人：<br/>
+              當你打開這個盒子時，火車大概已經停駛很多年了吧？別為我們感到遺憾。木頭會長回來、鐵軌可以變成綠廊，只要還有人願意回來走走、聽聽這片土地的故事，東勢就永遠不會老。」
+            </p>
+            <div class="text-right font-serif text-xs text-ink/75 pt-1">
+              —— 林站長、阿坤伯、美英姊 敬筆
+            </div>
+          </div>
+
+          <!-- 內容物 3：互動式【現代返鄉車票】生成器 -->
+          <div class="rounded-2xl bg-amber-900/10 border border-brick/25 p-4 space-y-3">
+            <div>
+              <div class="text-xs font-bold text-brick">🎫 互動體驗・寫下你的【現代返鄉車票】</div>
+              <p class="text-[11px] text-ink/75 mt-0.5">輸入你想為東勢或自己家鄉留下的話，即時生成專屬紀念車票（可截圖收藏）！</p>
+            </div>
+
+            <div class="space-y-2">
+              <input
+                type="text"
+                id="ticket-dest-input"
+                maxlength="14"
+                value="${escapeHtml(state.ticketDest)}"
+                oninput="updateTicketPreview()"
+                placeholder="終點站（例：我的家鄉／下一站東勢）"
+                class="w-full px-3 py-2 rounded-lg bg-white border border-brick/30 text-sm text-wood focus:outline-none focus:border-brick"
+              />
+              <textarea
+                id="ticket-msg-input"
+                rows="2"
+                maxlength="60"
+                oninput="updateTicketPreview()"
+                placeholder="寫下一句我想為東勢或家鄉留下的事..."
+                class="w-full px-3 py-2 rounded-lg bg-white border border-brick/30 text-sm text-wood focus:outline-none focus:border-brick resize-none"
+              >${escapeHtml(state.ticketMessage)}</textarea>
+            </div>
+
+            <!-- 即時預覽復古車票卡片 -->
+            <div class="vintage-ticket rounded-xl px-5 py-4 shadow-md">
+              <div class="flex items-center justify-between text-[10px] tracking-widest text-brick font-bold border-b border-dashed border-brick/40 pb-1.5">
+                <span>DONGSHI LINE・返鄉紀念票</span>
+                <span>NO. 2026-A07</span>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-2">
+                <div class="text-center">
+                  <div class="text-[10px] text-ink/60">起站 ORIGIN</div>
+                  <div class="font-serif font-black text-base text-wood">2026 東勢</div>
+                </div>
+                <div class="flex-1 flex flex-col items-center">
+                  <span class="text-[10px] text-brick font-bold">尋木之旅</span>
+                  <div class="w-full border-t-2 border-dashed border-brick/50 my-0.5 relative">
+                    <span class="absolute right-0 -top-2 text-xs text-brick">▶</span>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <div class="text-[10px] text-ink/60">終點 DESTINATION</div>
+                  <div id="ticket-dest-preview" class="font-serif font-black text-base text-brick">${escapeHtml(state.ticketDest || "下一站・家鄉")}</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-dashed border-brick/40">
+                <div class="text-[10px] text-ink/60 mb-0.5">給土地的留言：</div>
+                <div id="ticket-msg-preview" class="font-serif text-xs text-wood leading-relaxed min-h-[20px]">
+                  ${escapeHtml(state.ticketMessage || "（在上方輸入你想為東勢或家鄉留下的祝福）")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 最終結局觸發輸入欄 -->
+          <div class="rounded-2xl bg-wood text-kraft p-4 space-y-3 border border-amber-400/40">
+            <div class="text-xs text-amber-200 font-bold">🚂 完成旅程的最後密語</div>
+            <p class="text-xs text-kraft/85 leading-relaxed">
+              讀完 1991 年的信並寫下你的返鄉車票後，請輸入最後密語「<strong class="text-lanternSoft">平安進站</strong>」，送林站長安心下班。
+            </p>
+            <form onsubmit="submitFinalCode(event)" class="flex gap-2">
+              <input
+                id="final-code-input"
+                type="text"
+                autocomplete="off"
+                placeholder="請輸入：平安進站"
+                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-kraft text-wood font-bold text-sm focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2.5 rounded-xl bg-lantern text-woodDark font-bold text-sm hover:brightness-110 active:scale-95 transition shrink-0"
+              >
+                確認進站
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      return `
+        <section class="space-y-4 fade-in-up">
+          <div class="paper-card rounded-2xl overflow-hidden">
+            <div class="brick-stripe"></div>
+            <div class="p-5 space-y-5">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-widest bg-brick text-kraft">FINALE</span>
+                <h2 class="font-serif font-black text-2xl text-wood mt-2">終章：開啟「時光膠囊」</h2>
+                <p class="text-xs text-ink/75 mt-1 leading-relaxed">
+                  你已集齊全部三段座標線索！請依下方彙整座標前往紅磚牆周邊尋找時光膠囊（全程請遵守無痕原則，切勿破壞建築）。
+                </p>
+              </div>
+
+              <!-- 視覺化拼湊完成的三段座標線索卡 -->
+              <div class="rounded-2xl bg-brick/10 border-2 border-brick/30 p-4 space-y-2.5">
+                <div class="text-xs font-bold text-brick tracking-wider flex items-center gap-1.5">
+                  <span>🗺️</span><span>時光膠囊完整座標已拼湊完成</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                  <div class="bg-white/85 rounded-xl px-3.5 py-2.5 flex items-center gap-3 border border-brick/15">
+                    <span class="w-6 h-6 rounded-full bg-brick text-kraft text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                    <div>
+                      <div class="text-[10px] text-ink/60">方向鎖定</div>
+                      <div class="font-serif font-bold text-sm text-wood">紅磚館正面右側</div>
+                    </div>
+                  </div>
+                  <div class="bg-white/85 rounded-xl px-3.5 py-2.5 flex items-center gap-3 border border-brick/15">
+                    <span class="w-6 h-6 rounded-full bg-brick text-kraft text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                    <div>
+                      <div class="text-[10px] text-ink/60">位置鎖定</div>
+                      <div class="font-serif font-bold text-sm text-wood">走廊第 2 個拱門旁</div>
+                    </div>
+                  </div>
+                  <div class="bg-white/85 rounded-xl px-3.5 py-2.5 flex items-center gap-3 border border-brick/15">
+                    <span class="w-6 h-6 rounded-full bg-brick text-kraft text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                    <div>
+                      <div class="text-[10px] text-ink/60">高度鎖定</div>
+                      <div class="font-serif font-bold text-sm text-wood">離地約腰部位置的印記</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${capsuleSection}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function spinDial(idx, delta) {
+      playLockClick();
+      const current = state.dialDigits[idx] || 0;
+      state.dialDigits[idx] = (current + delta + 10) % 10;
+      saveState();
+      render();
+    }
+
+    function tryUnlockCapsule() {
+      const code = state.dialDigits.join("");
+      if (code === "4518") {
+        state.capsuleUnlocked = true;
+        saveState();
+        playSuccessChime();
+        render();
+        showToast("🔓 喀答！時光膠囊已開啟！");
+      } else {
+        showToast("🔒 密碼不對喔！請撥出第四關解出的 4 位數密碼（4-5-1-8）");
+      }
+    }
+
+    function quickFillCapsule() {
+      showToast("💡 提示：柿子 4 顆、蝙蝠 5 隻、花瓶 1 只、石榴 8 顆 → 密碼為 4518", 3800);
+    }
+
+    function updateTicketPreview() {
+      const destInput = document.getElementById("ticket-dest-input");
+      const msgInput = document.getElementById("ticket-msg-input");
+      const destPreview = document.getElementById("ticket-dest-preview");
+      const msgPreview = document.getElementById("ticket-msg-preview");
+
+      if (destInput) {
+        state.ticketDest = destInput.value;
+        if (destPreview) destPreview.textContent = destInput.value || "下一站・家鄉";
+      }
+      if (msgInput) {
+        state.ticketMessage = msgInput.value;
+        if (msgPreview) msgPreview.textContent = msgInput.value || "（在上方輸入你想為東勢或家鄉留下的祝福）";
+      }
+      saveState();
+    }
+
+    function submitFinalCode(event) {
+      event.preventDefault();
+      const input = document.getElementById("final-code-input");
+      if (!input) return;
+      const val = input.value.replace(/[\s\u3000]+/g, "").trim();
+      if (val === "平安進站") {
+        goToStep("epilogue", true);
+      } else {
+        showToast("請輸入「平安進站」來完成最後的旅程喔！");
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       5. 結局畫面（EPILOGUE｜平安進站的列車・陽光溫暖模式）
+       ------------------------------------------------------------------------- */
+    function renderEpilogueView() {
+      const hasTicketMsg = state.ticketMessage && state.ticketMessage.trim().length > 0;
+
+      return `
+        <section class="space-y-4 fade-in-up">
+          <div class="paper-card rounded-3xl overflow-hidden border border-brick/25">
+            <div class="brick-stripe"></div>
+
+            <!-- 晨曦陽光頂部意象 -->
+            <div class="bg-gradient-to-b from-[#FCE8C3] via-[#F7D7A8] to-[#F5ECD7] px-6 pt-7 pb-5 text-center space-y-2">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 text-brick text-[11px] font-bold tracking-widest shadow-sm">
+                <span>☀️</span><span>EPILOGUE・全劇終</span>
+              </div>
+              <h2 class="font-serif font-black text-2xl sm:text-3xl text-wood">平安進站的列車</h2>
+              <p class="text-xs text-ink/75 leading-relaxed">
+                煤油燈緩緩熄滅，耳邊傳來最後一聲溫柔的蒸氣汽笛，<br/>抬起頭，紅磚館外的陽光正灑在曾經的鐵道廣場上。
+              </p>
+
+              <!-- 結尾蒸氣汽笛重播按鈕 -->
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="playTrainWhistle(true); showToast('🚂 播放結尾溫柔蒸氣汽笛聲...');"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wood/90 text-kraft text-xs font-medium hover:bg-wood active:scale-95 transition shadow"
+                >
+                  <span>🚂</span><span>重播結尾蒸氣汽笛音效</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="px-5 pb-6 space-y-5">
+              ${renderOptionalImage(GAME_CONFIG.images.epilogue, "林站長最終道別圖卡")}
+
+              <!-- 林站長最終道別台詞 -->
+              <div class="xuan-paper rounded-2xl p-5 space-y-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full bg-brick/15 border border-brick/30 flex items-center justify-center text-xl">🧢</div>
+                  <div>
+                    <div class="font-serif font-bold text-sm text-brick">林站長・最後的道別</div>
+                    <div class="text-[11px] text-ink/60">舊站長守護靈</div>
+                  </div>
+                </div>
+                <p class="font-serif text-sm leading-8 text-wood">
+                  「原來，鐵路停駛並不是終點。只要還有人願意走進這片紅磚牆，記得山林怎麼滋養我們、記得老一輩說的『轉屋下』，東勢的故事就會一直開往下一站。謝謝你幫我找回這四頁日誌……這班列車，終於可以平安進站了。」
+                </p>
+              </div>
+
+              <!-- 玩家剛寫下的返鄉車票紀念回顧 -->
+              ${hasTicketMsg ? `
+                <div class="vintage-ticket rounded-xl px-5 py-3.5 shadow-sm">
+                  <div class="text-[10px] tracking-widest text-brick font-bold">你的現代返鄉車票｜2026 東勢 → ${escapeHtml(state.ticketDest || "下一站・家鄉")}</div>
+                  <p class="font-serif text-xs text-wood mt-1.5 leading-relaxed">「${escapeHtml(state.ticketMessage)}」</p>
+                </div>
+              ` : ""}
+
+              <!-- 課程核心反思引導（可展開卡片） -->
+              <details class="rounded-2xl border border-brick/25 bg-white/75 overflow-hidden group">
+                <summary class="px-4 py-3.5 cursor-pointer list-none flex items-center justify-between font-serif font-bold text-sm text-wood hover:bg-amber-50/70 transition">
+                  <span class="flex items-center gap-2">
+                    <span>🌿</span><span>課程核心反思引導（點此展開思考）</span>
+                  </span>
+                  <span class="text-xs text-brick group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="px-4 pb-4 pt-2 space-y-3 text-xs leading-6 text-ink border-t border-brick/15">
+                  <div class="rounded-xl bg-kraft/70 p-3">
+                    <div class="font-bold text-brick mb-0.5">反思一（產業與自然）</div>
+                    從「砍伐大雪山林木」到「轉型鐵道自行車與生態觀光」，東勢的土地利用方式如何反映人類與自然關係的演變？
+                  </div>
+                  <div class="rounded-xl bg-kraft/70 p-3">
+                    <div class="font-bold text-brick mb-0.5">反思二（空間與轉型）</div>
+                    當原有核心產業消失（如東勢線停駛），地方要如何避免只剩下空洞的懷舊造景，而能找到新的文化生命力？
+                  </div>
+                  <div class="rounded-xl bg-kraft/70 p-3">
+                    <div class="font-bold text-brick mb-0.5">反思三（語言與傳承）</div>
+                    在日常生活中，我們這一代年輕人可以透過哪些微小的行動，讓大埔腔客語或家鄉母語不再只存在於博物館裡？
+                  </div>
+                </div>
+              </details>
+
+              <!-- 結尾行動按鈕 -->
+              <div class="space-y-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="openFeedbackForm()"
+                  class="w-full py-3.5 rounded-xl font-serif font-bold text-base bg-brick text-kraft hover:bg-brickDark active:scale-[0.98] transition shadow-lg flex items-center justify-center gap-2"
+                >
+                  <span>📝</span><span>填寫體驗滿意度回饋表單</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="openDiaryModal()"
+                  class="w-full py-3 rounded-xl font-bold text-sm bg-wood/10 border border-wood/20 text-wood hover:bg-wood/15 active:scale-[0.98] transition flex items-center justify-center gap-2"
+                >
+                  <span>📖</span><span>回顧完整站長日誌</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function openFeedbackForm() {
+      const url = (GAME_CONFIG.feedbackFormUrl || "").trim();
+      if (!url) {
+        showToast("ℹ️ 尚未設定表單網址：請於 index.html 最上方的 GAME_CONFIG.feedbackFormUrl 填入 Google 表單連結。", 4200);
+        return;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    /* =========================================================================
+       初始化：點擊彈窗背景關閉 + 初次渲染
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      ["diary-modal", "rain-modal", "reset-modal"].forEach(id => {
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal(id);
+          });
+        }
+      });
+      render();
+    });
+  </script>
+</body>
+</html>
